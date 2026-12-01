@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySpace | Student Portal</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#">
+          <span class="brand-mark">S</span>
+          StudySpace
+        </a>
+
+        <div class="profile-card">
+          <div class="avatar" id="avatarInitials">AB</div>
+          <div>
+            <strong id="profileName">Abraham</strong>
+            <small>Student account</small>
+          </div>
+          <button class="icon-button" id="editProfileBtn">✎</button>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav class="main-nav">
+          <a href="#overview" class="nav-link active" data-page="overview">
+            ▦ Overview
+          </a>
+
+          <a href="#tasks" class="nav-link" data-page="tasks">
+            ✓ My Tasks <b id="taskNavCount">0</b>
+          </a>
+
+          <a href="#quizzes" class="nav-link" data-page="quizzes">
+            ▤ Quizzes
+          </a>
+
+          <a href="#resources" class="nav-link" data-page="resources">
+            ▣ Resources
+          </a>
+
+          <a href="#expenses" class="nav-link" data-page="expenses">
+            ◈ Expenses
+          </a>
+
+          <a href="#progress" class="nav-link" data-page="progress">
+            ↗ My Progress
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="tip-card">
+            <strong>✦ Small steps add up.</strong>
+            <p>Stay consistent, take breaks and celebrate your progress.</p>
+          </div>
+
+          <button class="nav-link" id="resetDataBtn">↻ Reset demo data</button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button menu-toggle" id="menuToggle">☰</button>
+
+          <div class="breadcrumb">
+            Workspace / <strong id="currentSection">Overview</strong>
+          </div>
+
+          <div class="topbar-right">
+            <span id="todayLabel"></span>
+          </div>
+        </header>
+
+        <!-- OVERVIEW PAGE -->
+        <section class="page active-page" id="overviewPage">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" id="welcomeDate">YOUR LEARNING SPACE</p>
+
+              <h1>Good day, <span id="welcomeName">Jordan</span> ✦</h1>
+
+              <p class="muted">
+                A little progress each day adds up to big results.
+              </p>
+            </div>
+
+            <button class="primary-button" data-open-page="tasks">
+              + Add a task
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                Tasks completed
+                <span class="stat-icon purple">✓</span>
+              </div>
+
+              <strong id="completedStat">0</strong>
+              <small id="taskCompletionRate">0% of all tasks</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                Pending tasks
+                <span class="stat-icon orange">◷</span>
+              </div>
+
+              <strong id="pendingStat">0</strong>
+              <small>Keep moving forward</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                Quiz average
+                <span class="stat-icon blue">▤</span>
+              </div>
+
+              <strong id="averageStat">—</strong>
+              <small>Based on completed quizzes</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                Study streak
+                <span class="stat-icon green">✦</span>
+              </div>
+
+              <strong id="streakStat">1 day</strong>
+              <small>Consistency is the key</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Upcoming tasks</h2>
+                  <p class="muted">What needs your attention?</p>
+                </div>
+
+                <button class="text-button" data-open-page="tasks">
+                  View all →
+                </button>
+              </div>
+
+              <div id="upcomingTasks" class="task-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>Learning progress</h2>
+                  <p class="muted">Your overall task completion</p>
+                </div>
+              </div>
+
+              <div class="progress-summary">
+                <div class="donut" id="overviewDonut">
+                  <div>
+                    <strong id="overviewProgress">0%</strong>
+                    <small>completed</small>
+                  </div>
+                </div>
+
+                <div class="progress-legend">
+                  <p>Completed <b id="legendCompleted">0</b></p>
+                  <p>Remaining <b id="legendRemaining">0</b></p>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <p class="small-note">
+                Your progress updates automatically when you complete tasks.
+              </p>
+            </section>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Quick access</h2>
+                <p class="muted">Jump back into your learning</p>
+              </div>
+            </div>
+
+            <div class="quick-grid">
+              <button class="quick-link" data-open-page="tasks">
+                <strong>✓ Organize tasks</strong>
+                <small>Plan your workload</small>
+              </button>
+
+              <button class="quick-link" data-open-page="quizzes">
+                <strong>▤ Take a quiz</strong>
+                <small>Test what you know</small>
+              </button>
+
+              <button class="quick-link" data-open-page="resources">
+                <strong>▣ Study resources</strong>
+                <small>Find useful materials</small>
+              </button>
+
+              <button class="quick-link" data-open-page="expenses">
+                <strong>◈ Track expenses</strong>
+                <small>Manage your budget</small>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <!-- TASKS PAGE -->
+        <section class="page" id="tasksPage">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">STAY ORGANIZED</p>
+              <h1>My Tasks</h1>
+              <p class="muted">
+                Create tasks, set deadlines and track what you finish.
+              </p>
+            </div>
+
+            <button class="primary-button" id="addTaskBtn">+ New task</button>
+          </div>
+
+          <section class="panel">
+            <div class="toolbar">
+              <div class="filter-tabs" id="taskFilters">
+                <button class="filter-tab active" data-filter="all">All</button>
+                <button class="filter-tab" data-filter="pending">
+                  Pending
+                </button>
+                <button class="filter-tab" data-filter="completed">
+                  Completed
+                </button>
+              </div>
+
+              <input
+                type="search"
+                class="search-input"
+                id="taskSearch"
+                placeholder="Search tasks..."
+              />
+            </div>
+
+            <div id="allTasks" class="full-task-list"></div>
+          </section>
+        </section>
+
+        <!-- QUIZZES PAGE -->
+        <section class="page" id="quizzesPage">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">CHECK YOUR UNDERSTANDING</p>
+              <h1>Knowledge Check</h1>
+              <p class="muted">Test your HTML, CSS and JavaScript knowledge.</p>
+            </div>
+          </div>
+
+          <div class="quiz-layout">
+            <section class="panel quiz-main">
+              <div class="quiz-topline">
+                <span class="mini-tag">WEB DEVELOPMENT</span>
+                <span id="quizCounter">5 questions</span>
+              </div>
+
+              <div id="quizArea">
+                <h2>Ready for a quick challenge?</h2>
+
+                <p class="muted">
+                  This beginner-friendly quiz covers HTML, CSS and JavaScript.
+                </p>
+
+                <div class="quiz-illustration">✎</div>
+
+                <button class="primary-button" id="startQuizBtn">
+                  Start quiz →
+                </button>
+              </div>
+            </section>
+
+            <aside class="panel quiz-info">
+              <h2>Your quiz results</h2>
+
+              <div class="quiz-best">
+                <strong id="bestScore">—</strong>
+                <span>Best score</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div id="recentScores"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- RESOURCES PAGE -->
+        <section class="page" id="resourcesPage">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">YOUR STUDY LIBRARY</p>
+              <h1>Learning Resources</h1>
+              <p class="muted">Keep useful learning materials in one place.</p>
+            </div>
+
+            <button class="primary-button" id="addResourceBtn">
+              + Add resource
+            </button>
+          </div>
+
+          <div class="resource-tools">
+            <input
+              type="search"
+              id="resourceSearch"
+              class="search-input"
+              placeholder="Search resources..."
+            />
+
+            <select id="resourceCategory" class="select-input">
+              <option value="all">All categories</option>
+              <option>HTML</option>
+              <option>CSS</option>
+              <option>JavaScript</option>
+              <option>General</option>
+            </select>
+          </div>
+
+          <div id="resourceGrid" class="resource-grid"></div>
+        </section>
+
+        <!-- EXPENSES PAGE -->
+        <section class="page" id="expensesPage">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">BE MINDFUL WITH MONEY</p>
+              <h1>Expense Tracker</h1>
+              <p class="muted">Record your spending and manage your budget.</p>
+            </div>
+
+            <button class="primary-button" id="addExpenseBtn">
+              + Add expense
+            </button>
+          </div>
+
+          <div class="stats-grid expense-stats">
+            <article class="stat-card">
+              <div class="stat-top">Total expenses</div>
+              <strong id="expenseTotal">KSh 0</strong>
+              <small>All recorded expenses</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">This month</div>
+              <strong id="monthExpense">KSh 0</strong>
+              <small>Monthly spending</small>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">Transactions</div>
+              <strong id="expenseCount">0</strong>
+              <small>Recorded entries</small>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Recent transactions</h2>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>DESCRIPTION</th>
+                    <th>CATEGORY</th>
+                    <th>DATE</th>
+                    <th>AMOUNT</th>
+                    <th></th>
+                  </tr>
+                </thead>
+
+                <tbody id="expenseTable"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <!-- PROGRESS PAGE -->
+        <section class="page" id="progressPage">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">KEEP GROWING</p>
+              <h1>My Progress</h1>
+              <p class="muted">A snapshot of your learning activity.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">Tasks completed</div>
+              <strong id="progressCompleted">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">Quizzes taken</div>
+              <strong id="progressQuizzes">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">Average score</div>
+              <strong id="progressAverage">—</strong>
+            </article>
+          </div>
+
+          <section class="panel">
+            <h2>Task completion</h2>
+
+            <div class="large-progress">
+              <div class="large-progress-fill" id="largeProgressFill"></div>
+            </div>
+
+            <div class="progress-foot">
+              <span id="progressPercent">0% completed</span>
+              <span id="progressTaskCount">0 of 0 tasks</span>
+            </div>
+          </section>
+        </section>
+
+        <footer class="footer">
+          Made for focused learning ✦
+          <span id="footerYear"></span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- MODAL FOR FORMS -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <section class="modal">
+        <div class="modal-heading">
+          <h2 id="modalTitle">Add item</h2>
+          <button class="icon-button" id="closeModalBtn">×</button>
+        </div>
+
+        <form id="modalForm">
+          <div id="modalFields"></div>
+
+          <div class="modal-actions">
+            <button type="button" class="secondary-button" id="cancelModalBtn">
+              Cancel
+            </button>
+
+            <button type="submit" class="primary-button">Save</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </body>
+</html>
